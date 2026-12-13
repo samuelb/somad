@@ -1,6 +1,7 @@
 # ADR-0041: Security scanning is configured in the repository: CodeQL as a workflow, Dependabot in `dependabot.yml`
 
-- **Status:** Accepted
+- **Status:** Accepted (amended 2026-12-14: patch-level security updates
+  are grouped)
 - **Date:** 2026-11-11
 - **Sources:** `.github/workflows/codeql.yml`, `.github/dependabot.yml`; a
   review of the repository's code security settings on 2026-11-11
@@ -38,6 +39,14 @@ given `chore(deps):` and bare `Bump …` titles as well as `build(deps):`.
   compromised release is usually caught and pulled within that time.
   Security updates ignore the cooldown and are not grouped: each fix
   arrives as its own pull request.
+  - *Amendment 2026-12-14.* Patch-level security updates are grouped, one
+    pull request per ecosystem (`gomod-security-patch`,
+    `actions-security-patch`: `applies-to: security-updates`,
+    `update-types: ["patch"]`); minor and major ones still arrive one
+    pull request each. The maintainer's other
+    repositories do the same. It lives in the file because the repository's "Grouped
+    security updates" setting cannot tell patch from larger updates; that
+    setting affects only ecosystems the file does not list.
 - Dependabot's commit messages are pinned to `build(deps):` for Go modules
   and `ci(deps):` for actions, so git-cliff files them under Miscellaneous
   rather than "Other" (ADR-0022).
