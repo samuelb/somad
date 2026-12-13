@@ -1,7 +1,7 @@
 # ADR-0027: Release workflow supply-chain hardening: SHA-pinned actions, pinned tool versions, checksummed nfpm download, minimal permissions, build provenance
 
 - **Status:** Accepted (amended 2026-12-14: the homebrew-tap workflow is
-  pinned to a release tag)
+  pinned to a release tag, and no checkout keeps its credentials)
 - **Date:** 2026-09-03
 - **Sources:** TODO.md assessment of 2026-09-03; `.github/workflows/release.yml`, `.github/workflows/ci.yml`
 
@@ -74,6 +74,11 @@ it. No release artifact carried build provenance.
     flagged the jobs (`actions/cache-poisoning/poisonable-step`), though
     the commit they check out is the release commit `prepare` pushed, not
     untrusted code.
+  - *Amendment 2026-12-14.* Every `actions/checkout`, in every workflow,
+    passes `persist-credentials: false`, not only those of the jobs that
+    hold `contents: write`. None of the other jobs runs git against the
+    remote, so none needs the job's token in `.git/config`, where every
+    later step could read it.
 
 ## Consequences
 
