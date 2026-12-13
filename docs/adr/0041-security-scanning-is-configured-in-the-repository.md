@@ -70,7 +70,8 @@ given `chore(deps):` and bare `Bump …` titles as well as `build(deps):`.
   and so does one inside a workflow it calls: `samuelb/homebrew-tap`'s
   `publish.yml`, which the release calls, pins its own actions, and its
   own `dependabot.yml` keeps them current. This repository's pin of that
-  workflow is still moved by hand (ADR-0027).
+  workflow is still moved by hand (ADR-0027). (Amended 2026-12-14.) It
+  now names a tap release, which this repository's Dependabot moves.
 - A release is never fixed by moving or re-creating its tag, nor by
   replacing its files once published; it takes a new version. The release
   action uploads to a draft and publishes last, as immutable releases
