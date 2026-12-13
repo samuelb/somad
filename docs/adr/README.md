@@ -35,7 +35,7 @@ add a record or mark the old one superseded in the same commit. Use
 | [0019](0019-mpris-and-tray-live-in-the-daemon.md) | MPRIS and the system tray live in the daemon process | Accepted |
 | [0020](0020-adaptive-palette-following-somafm-no-theming.md) | The palette follows somafm.com and adapts to light and dark terminals; no user theming | Accepted |
 | [0021](0021-side-effect-free-completion-and-json-output.md) | Shell completion is cache-only and side-effect free; scripting uses `--json` | Accepted (amended) |
-| [0022](0022-trunk-based-development-conventional-commits-git-cliff.md) | Trunk-based development, Conventional Commits, and git-cliff-driven releases | Accepted |
+| [0022](0022-trunk-based-development-conventional-commits-git-cliff.md) | Trunk-based development, Conventional Commits, and git-cliff-driven releases | Accepted (amended) |
 | [0023](0023-vendored-dependencies.md) | Dependencies are vendored | Accepted |
 | [0024](0024-packaging-nfpm-vcs-pkgbuild-universal-macos-binary.md) | Package with nfpm, keep the PKGBUILD as a VCS build, ship a universal macOS binary in a plain DMG | Accepted (AUR publishing superseded by 0040) |
 | [0025](0025-quality-gates-lint-race-vulncheck-coverage-floor.md) | Quality gates: golangci-lint with gosec, race tests everywhere, govulncheck, a 60 % coverage floor | Accepted |
