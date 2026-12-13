@@ -35,12 +35,12 @@ add a record or mark the old one superseded in the same commit. Use
 | [0019](0019-mpris-and-tray-live-in-the-daemon.md) | MPRIS and the system tray live in the daemon process | Accepted |
 | [0020](0020-adaptive-palette-following-somafm-no-theming.md) | The palette follows somafm.com and adapts to light and dark terminals; no user theming | Accepted |
 | [0021](0021-side-effect-free-completion-and-json-output.md) | Shell completion is cache-only and side-effect free; scripting uses `--json` | Accepted (amended) |
-| [0022](0022-trunk-based-development-conventional-commits-git-cliff.md) | Trunk-based development, Conventional Commits, and git-cliff-driven releases | Accepted |
+| [0022](0022-trunk-based-development-conventional-commits-git-cliff.md) | Trunk-based development, Conventional Commits, and git-cliff-driven releases | Accepted (amended) |
 | [0023](0023-vendored-dependencies.md) | Dependencies are vendored | Accepted |
 | [0024](0024-packaging-nfpm-vcs-pkgbuild-universal-macos-binary.md) | Package with nfpm, keep the PKGBUILD as a VCS build, ship a universal macOS binary in a plain DMG | Accepted (AUR publishing superseded by 0040) |
 | [0025](0025-quality-gates-lint-race-vulncheck-coverage-floor.md) | Quality gates: golangci-lint with gosec, race tests everywhere, govulncheck, a 60 % coverage floor | Accepted |
 | [0026](0026-keep-the-channel-list-flat.md) | Keep the channel list flat: no detail pane, no sort options, no render-path micro-optimizations | Rejected (the features); the list stays as it is |
-| [0027](0027-release-workflow-supply-chain-hardening.md) | Release workflow supply-chain hardening: SHA-pinned actions, pinned tool versions, checksummed nfpm download, minimal permissions, build provenance | Accepted |
+| [0027](0027-release-workflow-supply-chain-hardening.md) | Release workflow supply-chain hardening: SHA-pinned actions, pinned tool versions, checksummed nfpm download, minimal permissions, build provenance | Accepted (amended) |
 | [0028](0028-perceptual-volume-curve.md) | Volume is a linear percent on the wire and a cubic curve at the device | Accepted |
 | [0029](0029-macos-signing-and-notarization.md) | macOS releases are signed with a Developer ID and notarized when the secrets exist | Accepted |
 | [0030](0030-desktop-notifications-are-opt-in-and-live-in-the-daemon.md) | Desktop notifications are opt-in and live in the daemon | Accepted |
@@ -54,4 +54,4 @@ add a record or mark the old one superseded in the same commit. Use
 | [0038](0038-a-supervised-daemon-is-restarted-by-its-service-manager.md) | A daemon run by a service manager is restarted through it, not replaced by a spawn | Accepted |
 | [0039](0039-macos-now-playing-plays-the-part-of-mpris.md) | On macOS the daemon registers with Now Playing, which does there what MPRIS does on Linux | Accepted |
 | [0040](0040-the-release-workflow-publishes-the-aur-package.md) | The release workflow publishes the `somad` AUR package | Accepted |
-| [0041](0041-security-scanning-is-configured-in-the-repository.md) | Security scanning is configured in the repository: CodeQL as a workflow, Dependabot in `dependabot.yml` | Accepted |
+| [0041](0041-security-scanning-is-configured-in-the-repository.md) | Security scanning is configured in the repository: CodeQL as a workflow, Dependabot in `dependabot.yml` | Accepted (amended) |

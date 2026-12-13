@@ -4,11 +4,13 @@
 #
 # Minor/patch bumps are grouped into a single weekly PR per ecosystem to keep
 # the noise down; majors stay separate since they need a closer look.
-# Security updates are not grouped: each fix arrives as its own PR.
 #
 # Version updates wait a week after a release (`cooldown`), since a
 # compromised release is usually caught and pulled within days. Security
-# updates ignore the cooldown.
+# updates ignore the cooldown. Patch-level security fixes come as one PR per
+# ecosystem; minor and major ones come one PR each. This file decides that:
+# the repository's "Grouped security updates" setting only affects
+# ecosystems it doesn't list.
 #
 # Commit messages are pinned rather than inferred from recent history, so
 # git-cliff files them under Miscellaneous, not "Other" (ADR-0022).
@@ -28,6 +30,9 @@ updates:
     groups:
       gomod-minor-patch:
         update-types: ["minor", "patch"]
+      gomod-security-patch:
+        applies-to: security-updates
+        update-types: ["patch"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
@@ -43,3 +48,6 @@ updates:
     groups:
       actions-minor-patch:
         update-types: ["minor", "patch"]
+      actions-security-patch:
+        applies-to: security-updates
+        update-types: ["patch"]

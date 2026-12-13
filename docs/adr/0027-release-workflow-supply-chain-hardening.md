@@ -1,6 +1,7 @@
 # ADR-0027: Release workflow supply-chain hardening: SHA-pinned actions, pinned tool versions, checksummed nfpm download, minimal permissions, build provenance
 
-- **Status:** Accepted
+- **Status:** Accepted (amended 2026-12-14: the homebrew-tap workflow is
+  pinned to a release tag, and no checkout keeps its credentials)
 - **Date:** 2026-09-03
 - **Sources:** TODO.md assessment of 2026-09-03; `.github/workflows/release.yml`, `.github/workflows/ci.yml`
 
@@ -24,6 +25,9 @@ it. No release artifact carried build provenance.
   trailing `# vN` (or `# main`, for the homebrew-tap reusable workflow)
   comment recording the ref it was resolved from, so a `git blame` or diff
   shows what moved when re-pinning to a new version.
+  - *Amendment 2026-12-14.* The homebrew-tap reusable workflow is pinned
+    to the tap's `v1.0.0` release tag (`# v1.0.0`), not to a commit on its
+    `main`, so it moves from release to release like any other action.
 - `golangci-lint` (`version:`) and `govulncheck` (`go install …@`) are
   pinned to a specific version in both workflows instead of `latest`;
   bumping either is a deliberate, reviewable diff.
@@ -70,6 +74,11 @@ it. No release artifact carried build provenance.
     flagged the jobs (`actions/cache-poisoning/poisonable-step`), though
     the commit they check out is the release commit `prepare` pushed, not
     untrusted code.
+  - *Amendment 2026-12-14.* Every `actions/checkout`, in every workflow,
+    passes `persist-credentials: false`, not only those of the jobs that
+    hold `contents: write`. None of the other jobs runs git against the
+    remote, so none needs the job's token in `.git/config`, where every
+    later step could read it.
 
 ## Consequences
 
@@ -79,7 +88,10 @@ it. No release artifact carried build provenance.
 - The homebrew-tap reusable-workflow pin (`@main`) goes stale the moment
   that repo's `main` moves; it does not auto-track new commits the way a
   floating `@main` did. It must be re-pinned by hand when the tap workflow
-  changes.
+  changes. (Amended 2026-12-14.) Pinned to a tap release instead, it is
+  kept current by Dependabot, which updates reusable workflows as it does
+  actions; a change to the tap workflow reaches this repository once the
+  tap tags a release that contains it.
 - The nfpm checksum is version-specific: bumping `NFPM_TOOL_VERSION` means
   updating `NFPM_DEB_SHA256` from that release's `checksums.txt` in the
   same change.
