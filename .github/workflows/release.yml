@@ -172,6 +172,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ needs.prepare.outputs.sha }}
+          persist-credentials: false
 
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
@@ -229,6 +230,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ needs.prepare.outputs.sha }}
+          persist-credentials: false
 
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
@@ -474,6 +476,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ needs.prepare.outputs.sha }}
+          persist-credentials: false
 
       - name: Download checksums
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
@@ -497,7 +500,7 @@ jobs:
     if: inputs.dry_run == false
     permissions:
       contents: read
-    uses: samuelb/homebrew-tap/.github/workflows/publish.yml@76ad34d5eca7f190c956085a5aeb52508a7fb77a # main
+    uses: samuelb/homebrew-tap/.github/workflows/publish.yml@aa941790dfd0516f1cd5fb2fad49ca72d890789b # v1.0.0
     with:
       artifact_name: homebrew-tap-files
       commit_message: "somad ${{ needs.prepare.outputs.tag }}"
