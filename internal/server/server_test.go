@@ -62,18 +62,30 @@ func TestPlay_HappyPath(t *testing.T) {
 	c2 := connect(t, s)
 	c2.hello()
 
-	resp := c1.call(protocol.MethodPlay, protocol.PlayParams{ChannelID: "groovesalad"})
-	st := decodeState(t, resp)
+	// Events are latest-wins, so hold the player back until both clients
+	// have seen the connecting snapshot, or the playing one may replace it.
+	block := make(chan struct{})
+	player.mu.Lock()
+	player.blockPlay = block
+	player.mu.Unlock()
 
-	assert.Equal(t, protocol.StatusPlaying, st.Status)
-	assert.Equal(t, "groovesalad", st.ChannelID)
-	assert.Equal(t, "Groove Salad", st.ChannelTitle)
-
-	// Both clients observe the connecting and playing snapshots.
+	respCh := make(chan protocol.Response, 1)
+	go func() {
+		respCh <- c1.call(protocol.MethodPlay, protocol.PlayParams{ChannelID: "groovesalad"})
+	}()
 	for _, c := range []*tclient{c1, c2} {
 		c.waitState("connecting", func(st protocol.PlaybackState) bool {
 			return st.Status == protocol.StatusConnecting && st.ChannelID == "groovesalad"
 		})
+	}
+	close(block)
+
+	st := decodeState(t, <-respCh)
+	assert.Equal(t, protocol.StatusPlaying, st.Status)
+	assert.Equal(t, "groovesalad", st.ChannelID)
+	assert.Equal(t, "Groove Salad", st.ChannelTitle)
+
+	for _, c := range []*tclient{c1, c2} {
 		c.waitState("playing", func(st protocol.PlaybackState) bool {
 			return st.Status == protocol.StatusPlaying && st.ChannelID == "groovesalad"
 		})
